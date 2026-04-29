@@ -6,19 +6,23 @@
 <title>Hidden Garden</title>
 
 <style>
-body {
+html, body {
   margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
   overflow: hidden;
   background: transparent;
 }
 
-/* PETALAS */
+/* 🌸 PETALAS */
 .petal-container {
   pointer-events: none;
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  overflow: hidden;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   z-index: 9999;
 }
 
@@ -52,14 +56,15 @@ body {
   100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
 }
 
-/* BORBOLETAS */
+/* 🦋 BORBOLETAS */
 .butterflies-container {
   position: fixed;
   top: 0;
-  width: 100%;
-  height: 120px;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
-  z-index: 1000;
+  z-index: 9999;
 }
 
 .butterfly {
@@ -74,13 +79,13 @@ body {
 .butterfly1 {
   left: 90%;
   background-image: url('https://i.imgur.com/YSWJYyJ.png');
-  animation: fly1 20s infinite;
+  animation: fly1 20s infinite ease-in-out;
 }
 
 .butterfly2 {
   left: 0%;
   background-image: url('https://i.imgur.com/tQGo3vn.png');
-  animation: fly2 20s infinite;
+  animation: fly2 20s infinite ease-in-out;
 }
 
 @keyframes fly1 {
@@ -91,6 +96,12 @@ body {
 @keyframes fly2 {
   0%,100% { left: 0%; }
   50% { left: 45%; }
+}
+
+/* garante que nada bloqueie camadas */
+body > * {
+  position: relative;
+  z-index: 1;
 }
 </style>
 </head>
