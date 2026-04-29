@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hidden Garden</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* PETALAS */
+.petal-container {
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.petal {
+  position: absolute;
+  top: -50px;
+  width: 35px;
+  height: 35px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: fall 10s linear infinite;
+  opacity: 0.8;
+}
+
+.petal1, .petal3, .petal5 {
+  background-image: url('https://i.imgur.com/KJ7vzoU.png');
+}
+
+.petal2, .petal4 {
+  background-image: url('https://i.imgur.com/Zq1MFKj.png');
+}
+
+.petal1 { left: 10%; animation-delay: 0s; }
+.petal2 { left: 30%; animation-delay: 3s; }
+.petal3 { left: 50%; animation-delay: 6s; }
+.petal4 { left: 70%; animation-delay: 2s; }
+.petal5 { left: 85%; animation-delay: 5s; }
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* BORBOLETAS */
+.butterflies-container {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.butterfly {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  top: 20px;
+}
+
+.butterfly1 {
+  left: 90%;
+  background-image: url('https://i.imgur.com/YSWJYyJ.png');
+  animation: fly1 20s infinite;
+}
+
+.butterfly2 {
+  left: 0%;
+  background-image: url('https://i.imgur.com/tQGo3vn.png');
+  animation: fly2 20s infinite;
+}
+
+@keyframes fly1 {
+  0%,100% { left: 90%; }
+  50% { left: 45%; }
+}
+
+@keyframes fly2 {
+  0%,100% { left: 0%; }
+  50% { left: 45%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="petal-container">
+  <div class="petal petal1"></div>
+  <div class="petal petal2"></div>
+  <div class="petal petal3"></div>
+  <div class="petal petal4"></div>
+  <div class="petal petal5"></div>
+</div>
+
+<div class="butterflies-container">
+  <div class="butterfly butterfly1"></div>
+  <div class="butterfly butterfly2"></div>
+</div>
+
+</body>
+</html>
